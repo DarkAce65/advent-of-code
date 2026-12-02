@@ -17,13 +17,16 @@ dev = [
 [tool.ruff]
 line-length = 90
 
+[tool.ruff.lint]
+fixable = ["I001", "F401"]
+
 [tool.poe]
 verbosity = -1
 
 [tool.poe.tasks]
-_format = "ruff format"
+_lint = "ruff check --fix"
 _type_check = "mypy ."
-_lint = "ruff check"
+_format = "ruff format"
 _run = "python"
-lint = ["_format", "_type_check", "_lint"]
+lint = ["_lint", "_type_check", "_format"]
 run = ["lint", "_run $POE_EXTRA_ARGS"]
