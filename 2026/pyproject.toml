@@ -10,18 +10,20 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "black>=26.10.1",
-    "isort>=9.0.2",
     "mypy>=2.4.1",
+    "ruff>=0.17.6",
 ]
+
+[tool.ruff]
+line-length = 90
 
 [tool.poe]
 verbosity = -1
 
 [tool.poe.tasks]
-_import_sort = "isort ."
-_format = "black ."
+_format = "ruff format"
 _type_check = "mypy ."
+_lint = "ruff check"
 _run = "python"
-lint = ["_import_sort", "_format", "_type_check"]
+lint = ["_format", "_type_check", "_lint"]
 run = ["lint", "_run $POE_EXTRA_ARGS"]

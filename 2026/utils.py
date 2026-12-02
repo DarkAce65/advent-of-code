@@ -13,9 +13,9 @@ def get_and_cache_input(file_path_str: str) -> list[str]:
 
     year = file_path.parent.stem
     day = file_path.stem.removeprefix("day")
-    assert (
-        year.isnumeric() and day.isnumeric()
-    ), f'Failed to parse year "{year}" and day "{day}"'
+    assert year.isnumeric() and day.isnumeric(), (
+        f'Failed to parse year "{year}" and day "{day}"'
+    )
 
     session_token = dotenv_values(file_path.parent.with_name(".env")).get("AOC_SESSION")
     if session_token is None:
