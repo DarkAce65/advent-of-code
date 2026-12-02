@@ -15,6 +15,9 @@ dev = [
     "mypy>=2.4.1",
 ]
 
+[tool.poe]
+verbosity = -1
+
 [tool.poe.tasks]
 _import_sort = "isort ."
 _format = "black ."
