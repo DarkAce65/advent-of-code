@@ -1,0 +1,24 @@
+[project]
+name = "advent-of-code-2026"
+version = "0.1.0"
+description = ""
+requires-python = ">=3.14"
+dependencies = [
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+]
+
+[dependency-groups]
+dev = [
+    "black>=26.10.1",
+    "isort>=9.0.2",
+    "mypy>=2.4.1",
+]
+
+[tool.poe.tasks]
+_import_sort = "isort ."
+_format = "black ."
+_type_check = "mypy ."
+_run = "python"
+lint = ["_import_sort", "_format", "_type_check"]
+run = ["lint", "_run $POE_EXTRA_ARGS"]
