@@ -2,7 +2,9 @@
 
 Solutions for https://adventofcode.com/
 
-- [2021](./2021) - Python
-- [2022](./2022) - Python
-- [2023](./2023) - Python
-- [2024](./2024) - Python
+Relies on `.env` file at top level containing `AOC_SESSION="<session token>"`
+
+- [2021](./2021) - Python (Poetry `poetry run task run dayX.py`)
+- [2022](./2022) - Python (Poetry `poetry run task run dayX.py`)
+- [2023](./2023) - Python (Poetry `poetry run task run dayX.py`)
+- [2024](./2024) - Python (Poetry `poetry run task run dayX.py`)
