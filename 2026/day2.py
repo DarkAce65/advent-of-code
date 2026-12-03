@@ -18,7 +18,14 @@ def part_one(problem_input: list[str]) -> int:
 
 
 def part_two(problem_input: list[str]) -> int:
-    return 0
+    order = {v: k for k, v in enumerate("rvbgyo")}
+
+    current = "r"
+    steps = 0
+    for c in sorted(problem_input[0], key=lambda v: order[v]):
+        steps += distance_to_next(current, c)
+        current = c
+    return steps
 
 
 if __name__ == "__main__":
